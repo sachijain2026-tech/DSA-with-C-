@@ -879,9 +879,32 @@ int main()
 */
 
 #include <iostream>
-#include <set>
+#include <vector>
 using namespace std;
+vector<int> S = {1, 2, 5, 6, 8};
+int d = 9;
+vector<int> ans;
+bool found = false;
+void backtrack(int i, int sum)
+{
+    if (sum == d)
+    {
+        found = true;
+        for (int x : ans)
+            cout << x << " ";
+        cout << endl;
+        return;
+    }
+    if (i == S.size() || sum > d)
+        return;
+    ans.push_back(S[i]);
+    backtrack(i + 1, sum + S[i]); // include
+    ans.pop_back();
+    backtrack(i + 1, sum); // exclude
+}
 int main()
 {
-    
+    backtrack(0, 0);
+    if (!found)
+        cout << "No solution";
 }
