@@ -156,6 +156,7 @@ mergeSort(vec, s, e);
 }
 */
 
+/*
 // QUICK SORT
 #include <iostream>
 #include <algorithm>
@@ -208,4 +209,19 @@ int main()
         cout<<i<<" ";
     }
     return 0;
+}
+    */
+
+//ALL SORTING ALGORITHMS
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main(){
+    vector<int>vec={5,1,1,2,0,0};
+    int ch;
+    cout<<"Sorting Algorithm:"<<endl;
+    cout<<"1.Selection \n2.Insertion \n3.Bubble \n4.Quick \n5.Merge \n6.Radix \n7.Counting \n8.Bucket"<<endl;
+    cout<<"Enter the choice: ";
+    cin>>ch;
 }

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Banner - ABC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05070a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        /* Standard LinkedIn Banner Canvas (1584px x 396px) */
+        .banner {
+            width: 1584px;
+            height: 396px;
+            position: relative;
+            background: #090d16;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 70px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Dynamic Geometric Background Layering --- */
+        .bg-mesh {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.22) 0%, transparent 40%),
+                radial-gradient(circle at 60% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.12) 0%, transparent 50%);
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(to right, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,1) 100%);
+        }
+
+        /* Modern Accent Lines & Polygons */
+        .geo-line-1 {
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(129, 140, 248, 0.2);
+            border-radius: 60px;
+            transform: rotate(28deg);
+        }
+
+        .geo-line-2 {
+            position: absolute;
+            right: 180px;
+            bottom: -100px;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(192, 132, 252, 0.15);
+            border-radius: 50px;
+            transform: rotate(14deg);
+        }
+
+        /* Ambient Glowing Accent Rings */
+        .glow-ring {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 620px;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(168, 85, 247, 0.08));
+            border-radius: 24px;
+            filter: blur(30px);
+            pointer-events: none;
+        }
+
+        /* --- Left Side: IDE Code Card Mockup (Decorative Background Visual) --- */
+        .ide-card {
+            position: absolute;
+            left: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 440px;
+            background: rgba(11, 15, 25, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            pointer-events: none;
+        }
+
+        .ide-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .ide-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+
+        .ide-title {
+            margin-left: 8px;
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .kw { color: #c084fc; font-weight: 600; }  /* Keyword */
+        .cls { color: #38bdf8; font-weight: 600; } /* Class */
+        .str { color: #34d399; }                   /* String */
+        .prop { color: #f472b6; }                  /* Property */
+        .cm { color: #475569; font-style: italic; } /* Comment */
+
+        /* --- Right Side: Concentrated Main Content --- */
+        .content-right {
+            position: relative;
+            z-index: 10;
+            width: 54%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: rgba(15, 23, 42, 0.45);
+            padding: 28px 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Clean Top Tag */
+        .field-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: #38bdf8;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .tag-line {
+            width: 20px;
+            height: 2px;
+            background-color: #38bdf8;
+            border-radius: 2px;
+        }
+
+        /* Main Student Name */
+        .name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.0;
+            letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #ffffff 30%, #e2e8f0 70%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        /* College Headline */
+        .headline {
+            font-size: 21px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .college-highlight {
+            color: #818cf8;
+            font-weight: 700;
+            position: relative;
+        }
+
+        /* Value Prop */
+        .value-prop {
+            font-size: 14.5px;
+            color: #94a3b8;
+            font-weight: 400;
+            line-height: 1.55;
+            margin-bottom: 22px;
+            max-width: 580px;
+        }
+
+        /* Tech Pills */
+        .pills-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tech-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .tech-pill.primary {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: rgba(129, 140, 248, 0.3);
+            color: #a5b4fc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner">
+        <!-- Visual & Geometry Layers -->
+        <div class="bg-mesh"></div>
+        <div class="bg-grid"></div>
+        <div class="geo-line-1"></div>
+        <div class="geo-line-2"></div>
+        <div class="glow-ring"></div>
+
+        <!-- Left Side: IDE Visual Element -->
+        <div class="ide-card">
+            <div class="ide-header">
+                <span class="ide-dot dot-red"></span>
+                <span class="ide-dot dot-yellow"></span>
+                <span class="ide-dot dot-green"></span>
+                <span class="ide-title">developer.cs</span>
+            </div>
+            <div><span class="kw">class</span> <span class="cls">ComputerScienceStudent</span> {</div>
+            <div>&nbsp;&nbsp;<span class="prop">name</span>: <span class="str">"Sachi Jain"</span>;</div>
+            <div>&nbsp;&nbsp;<span class="prop">degree</span>: <span class="str">"B.Tech CSE"</span>;</div>
+            <div>&nbsp;&nbsp;<span class="prop">institution</span>: <span class="str">"NSUT"</span>;</div>
+            <div>&nbsp;&nbsp;<span class="prop">focus</span>: [<span class="str">"DSA"</span>, <span class="str">"Web Dev"</span>, <span class="str">"AI"</span>];</div>
+            <div>}</div>
+        </div>
+
+        <!-- Right Side: Clean Glassmorphic Main Content -->
+        <div class="content-right">
+            
+            <div class="field-tag">
+                <span class="tag-line"></span>
+                Computer Science & Engineering
+            </div>
+
+            <h1 class="name">Sachi Jain</h1>
+
+            <div class="headline">
+                B.Tech CSE'29 Student at <span class="college-highlight">NSUT</span>
+            </div>
+
+            <p class="value-prop">
+               Passionate about problem-solving, clean code, and continuous growth.
+            </p>
+
+            <div class="pills-group">
+                <span class="tech-pill primary">Data Structures & Algo</span>
+                <span class="tech-pill">C++</span>
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Full-Stack Development</span>
+                <span class="tech-pill">SQL</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
