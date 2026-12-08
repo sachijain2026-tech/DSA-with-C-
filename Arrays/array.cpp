@@ -645,23 +645,10 @@ int main()
 }
     */
 
-//Search in Rotated Sorted Array
+//SECOND LARGEST ELEMENT IN ARRAY
 #include <iostream>
-#include <algorithm>
-#include<vector>
 using namespace std;
-int main()
-{
-    vector<int>vec;
-    int n;
-    cout << "How many elts u wanna enter?: ";
-    cin >> n;
-    cout << "Enter the elements:" << endl;
-    for (int i = 0; i < n; i++)
-    {
-        int elt;
-        cin >> elt;
-        vec.push_back(elt);
-    }
+int main(){
+    int arr[6]={1,2,4,7,7,5};
     
 }
