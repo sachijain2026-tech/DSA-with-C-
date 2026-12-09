@@ -649,13 +649,36 @@ while (s < vec.size() && e < vec.size())
 #include <iostream>
 #include <vector>
 using namespace std;
-int main(){
-    vector<int> vec = {1, 2, 5, 4, 9, 8};
+int main()
+{
+    vector<int> vec = {-1,-2,-3,0,-4,-5};
     int l = 0, sL = 0;
-    if (vec.size() == 1){
+    if (vec.size() == 1)
+    {
         l = vec[1];
-        return;
+        return l;
     }
-    
-
+    for (auto i : vec)
+    {
+        if(i>l){
+            l=i;
+        }
+        if(i<l && i>sL){
+            sL=l;
+        }
+    }
+    if (l != 0 and sL == 0)
+    {
+        cout << "Largest: " << l << endl;
+        cout << "2nd Largest does not exist! " << endl;
+    }
+    else if(l && sL){
+        cout<<"largest: "<<l<<endl;
+        cout<<"2nd largest: "<<sL<<endl;
+    }
+    else
+    {
+        cout << "Largest does not exist! " << endl;
+        cout << "2nd Largest does not exist! " << endl;
+    }
 }
