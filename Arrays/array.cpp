@@ -600,7 +600,7 @@ int main()
 }
     */
 
-    /*
+/*
 // Move Zeroes to end
 #include <iostream>
 #include <algorithm>
@@ -608,47 +608,54 @@ int main()
 using namespace std;
 int main()
 {
-    vector<int>vec;
-    int n;
-    cout << "How many elts u wanna enter?: ";
-    cin >> n;
-    cout << "Enter the elements:" << endl;
-    for (int i = 0; i < n; i++)
+vector<int>vec;
+int n;
+cout << "How many elts u wanna enter?: ";
+cin >> n;
+cout << "Enter the elements:" << endl;
+for (int i = 0; i < n; i++)
+{
+    int elt;
+    cin >> elt;
+    vec.push_back(elt);
+}
+cout<<"Before:";
+for(auto i:vec){
+    cout<<i<<" ";
+}
+int s = 0, e = 1;
+while (s < vec.size() && e < vec.size())
+{
+    if (vec[s] == 0 && vec[e] != 0)
     {
-        int elt;
-        cin >> elt;
-        vec.push_back(elt);
+        swap(vec[s], vec[e]);
+        s++;
+        e = s + 1;
     }
-    cout<<"Before:";
-    for(auto i:vec){
-        cout<<i<<" ";
-    }
-    int s = 0, e = 1;
-    while (s < vec.size() && e < vec.size())
+    else if (vec[s] == 0 && vec[e] == 0)
     {
-        if (vec[s] == 0 && vec[e] != 0)
-        {
-            swap(vec[s], vec[e]);
-            s++;
-            e = s + 1;
-        }
-        else if (vec[s] == 0 && vec[e] == 0)
-        {
-            e++;
-        }
-        else
-        {
-            s++;
-            e = s + 1;
-        }
+        e++;
+    }
+    else
+    {
+        s++;
+        e = s + 1;
     }
 }
-    */
+}
+*/
 
-//SECOND LARGEST ELEMENT IN ARRAY
+// SECOND LARGEST ELEMENT IN ARRAY
 #include <iostream>
+#include <vector>
 using namespace std;
 int main(){
-    int arr[6]={1,2,4,7,7,5};
+    vector<int> vec = {1, 2, 5, 4, 9, 8};
+    int l = 0, sL = 0;
+    if (vec.size() == 1){
+        l = vec[1];
+        return;
+    }
     
+
 }
