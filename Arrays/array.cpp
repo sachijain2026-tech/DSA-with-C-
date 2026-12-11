@@ -686,24 +686,19 @@ int main(){
 using namespace std;
 int main()
 {
-    int arr[8] = {3, 8, 9, 15, 19};
-    int n = 8;
-    int s = 0, e = n - 1;
+    int arr[5] = {3, 8, 8,8,8};
+    int n = 10;
+    int s = 0, e = 4;
     int mid = s + (e - s) / 2;
     while (s < e)
     {
-        if (arr[mid] == n){
-            cout << "ans is: " << mid << endl;
-            return mid;
+        if (arr[mid]<=n){
+            s=mid+1;
         }
         else if (arr[mid] > n){
             e=mid;
         }
-        else{
-            s=mid+1;
-        }
         mid=s+(e-s)/2;
     }
-    cout<<"ans is:"<<mid<<endl;
     return mid;
 }
