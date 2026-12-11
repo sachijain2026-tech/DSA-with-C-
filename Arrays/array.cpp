@@ -645,40 +645,65 @@ while (s < vec.size() && e < vec.size())
 }
 */
 
+/*
 // SECOND LARGEST ELEMENT IN ARRAY
 #include <iostream>
 #include <vector>
 using namespace std;
-int main()
-{
-    vector<int> vec = {-1,-2,-3,0,-4,-5};
-    int l = 0, sL = 0;
-    if (vec.size() == 1)
-    {
+int main(){
+    vector<int> vec = {-1,-2,0,-3,-4};
+    int l = INT32_MIN, sL=INT32_MIN;
+    if (vec.size() == 1){
         l = vec[1];
         return l;
     }
-    for (auto i : vec)
-    {
+    for (auto i : vec){
         if(i>l){
+            sL=l;
             l=i;
         }
         if(i<l && i>sL){
-            sL=l;
+            sL=i;
         }
     }
-    if (l != 0 and sL == 0)
-    {
+    if (l != INT32_MIN and sL == INT32_MIN){
         cout << "Largest: " << l << endl;
         cout << "2nd Largest does not exist! " << endl;
     }
-    else if(l && sL){
+    else if(l>INT32_MIN && sL>INT32_MIN){
         cout<<"largest: "<<l<<endl;
         cout<<"2nd largest: "<<sL<<endl;
     }
-    else
-    {
+    else{
         cout << "Largest does not exist! " << endl;
         cout << "2nd Largest does not exist! " << endl;
     }
+}
+    */
+
+// LOWER BOUND
+#include <iostream>
+using namespace std;
+int main()
+{
+    int arr[8] = {3, 8, 9, 15, 19};
+    int n = 8;
+    int s = 0, e = n - 1;
+    int mid = s + (e - s) / 2;
+    while (s < e)
+    {
+        if (arr[mid] == n){
+            cout << "ans is: " << mid << endl;
+            return mid;
+        }
+        else if (arr[mid] > n){
+            e=mid;
+        }
+        else{
+            s=mid+1;
+        }
+        mid=s+(e-s)/2;
+    }
+    cout<<"ans is:"<<mid<<endl;
+    return mid;
 }
