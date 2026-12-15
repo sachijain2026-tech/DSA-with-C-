@@ -680,7 +680,7 @@ int main(){
     }
 }
     */
-
+/*
 // LOWER BOUND
 #include <iostream>
 using namespace std;
@@ -701,4 +701,15 @@ int main()
         mid=s+(e-s)/2;
     }
     return mid;
+}
+    */
+
+#include <iostream>
+#include <string>
+using namespace std;
+int main()
+{
+    string s="hello world";
+    s.push_back('A');
+    cout<<s;
 }
