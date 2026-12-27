@@ -1,16 +1,47 @@
 #include <iostream>
 using namespace std;
-// STACK IMPLEMENTATION
+//.......................................STACK IMPLEMENTATION...................................................
 // 1.Using Static arrays
 class Stack{
-    int top=-1;
+    public:
+    int top = -1;
     int stk[10];
-    void push(int x){
+    void push(int x)
+    {
+        if (top == 9){
+            cout<<"Overflow"<<endl;
+            return;
+        }
         top++;
-        stk[top]=x;
-        cout<<"Element Inserted.."<<endl;
+        stk[top] = x;
+        cout << "Element Inserted.." << endl;
     }
-    int pop(){
-        
+    void pop()
+    {
+        if(top==-1){
+            cout<<"Stack UnderFlow.."<<endl;
+            return;
+        }
+        cout<<stk[top]<<endl;
+        top--;
+        return;
+    }
+    void size(){
+        cout<<top+1<<endl;
+        return;
+    }
+    void peek(){
+        if(top==-1){
+            cout<<"Stack is empty"<<endl;
+            return;
+        }
+        cout<< stk[top]<<endl;
     }
 };
+int main(){
+    Stack s1;
+    s1.push(1);
+    s1.push(2);
+    s1.push(3);
+    s1.peek();
+}
