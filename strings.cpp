@@ -185,18 +185,22 @@ int main(){
 using namespace std;
 int main()
 {
-    string x;
-    cin >> x;
-    int len=x.length(),p=0,ans=0;
-    for(int i=len-1;i>=0;i--){
-        char ch=x[i];
-        if(x[i]=='1'){
-            ans+=pow(2,p);
-            p++;
-        }
-        else{
-            p++;
-        }
-    }
-    cout<<ans;
+    // string x;
+    // cin >> x;
+    // int len=x.length(),p=0,ans=0;
+    // for(int i=len-1;i>=0;i--){
+    //     char ch=x[i];
+    //     if(x[i]=='1'){
+    //         ans+=pow(2,p);
+    //         p++;
+    //     }
+    //     else{
+    //         p++;
+    //     }
+    // }
+    // cout<<ans<<endl;;
+    int len=543;
+    string s=to_string(len);
+    cout<<s<<endl;
+    cout<<s[1]<<endl;
 }

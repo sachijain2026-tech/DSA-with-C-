@@ -222,39 +222,50 @@ int main()
 //     d1.speak();
 // }
 
+// #include <iostream>
+// using namespace std;
+
+// class Base
+// {
+// public:
+//     int a;
+//     void show()
+//     {
+//         cout << "Base ";
+//     }
+// };
+
+// class Derived : public Base{
+// public:
+//     void show(){
+//         cout << "Derived ";
+//     }
+// };
+
+// int main(){
+//     Derived d;
+//     Base b1;
+//     b1.a = 10;
+//     Base b2 = b1;
+//     cout << b2.a << endl;
+//     b1.a = 20;
+//     cout << b2.a << endl;
+
+//     return 0;
+// }
+
 #include <iostream>
 using namespace std;
-#include <iostream>
-using namespace std;
-
-class Base
-{
-public:
-    int a;
-    void show()
-    {
-        cout << "Base ";
-    }
+class Student{
+    // public:
+    string name;
+    int age;
+    public:
+    void set_name
 };
-
-class Derived : public Base
-{
-public:
-    void show()
-    {
-        cout << "Derived ";
-    }
-};
-
-int main()
-{
-    Derived d;
-    Base b1;
-    b1.a = 10;
-    Base b2 = b1;
-    cout << b2.a << endl;
-    b1.a = 20;
-    cout << b2.a << endl;
-
-    return 0;
+int main(){
+    Student S1;
+    S1.name="Sachi";
+    S1.age=20;
+    cout<<"name: "<<S1.name<<endl;
 }
