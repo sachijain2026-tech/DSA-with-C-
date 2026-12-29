@@ -49,8 +49,68 @@ int main(){
     */
 
 // 2.Using Linked List
-class Stack{
+class Node
+{
+public:
     int data;
-    Stack *next;
-    
+    Node *next;
+    Node(int val){
+        this->data = val;
+        this->next = NULL;
+    }
 };
+class Stack{
+    public:
+    Node* top=NULL;
+    int capacity=0;
+    void push(int x){
+        if(top==NULL){
+            Node* temp=new Node(x);
+            top=temp;
+            capacity+=1;
+            cout<<"Element Inserted!"<<endl;
+            return;
+        }
+        Node* temp=new Node(x);
+        temp->next=top;
+        top=temp;
+        capacity+=1;
+        cout<<"Element Inserted!"<<endl;
+        return;
+    }
+    void pop(){
+        if(top==NULL){
+            cout<<"Stack is empty"<<endl;
+            return;
+        }
+        Node*temp=top;
+        top=top->next;
+        capacity-=1;
+        delete temp;
+        cout<<"Element deleted"<<endl;
+        return;
+    }
+    void size(){
+        cout<<capacity<<endl;
+    }
+    void peek(){
+        if(top==NULL){
+            cout<<"Stack is empty"<<endl;
+            return;
+        }
+        cout<<top->data<<endl;
+    }
+
+};
+int main(){
+    Stack s1;
+    s1.pop();
+    s1.push(1);
+    s1.push(2);
+    s1.peek();
+    s1.pop();
+    s1.peek();
+    s1.pop();
+    s1.peek();
+
+}
