@@ -1,6 +1,7 @@
 #include <iostream>
 using namespace std;
 //.......................................STACK IMPLEMENTATION...................................................
+/*
 // 1.Using Static arrays
 class Stack{
     public:
@@ -45,3 +46,11 @@ int main(){
     s1.push(3);
     s1.peek();
 }
+    */
+
+// 2.Using Linked List
+class Stack{
+    int data;
+    Stack *next;
+    
+};
