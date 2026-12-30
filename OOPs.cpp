@@ -256,16 +256,25 @@ int main()
 
 #include <iostream>
 using namespace std;
-class Student{
+class Student
+{
     // public:
     string name;
     int age;
-    public:
-    void set_name
+
+public:
+    Student(){
+        cout << "Object Created" << endl;
+        this->name="Sachi Jain";
+        this->age=20;
+    }
+    void display(){
+        cout<<"Name: "<<this->name<<" Age: "<<this->age<<endl;
+    }
 };
-int main(){
-    Student S1;
-    S1.name="Sachi";
-    S1.age=20;
-    cout<<"name: "<<S1.name<<endl;
+int main()
+{
+    Student S1,S2,S3;
+    // S1.display();
+    // S2.display();
 }
